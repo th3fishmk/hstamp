@@ -1,4 +1,6 @@
-# Outspector
+# hstamp
+
+> header-stamp
 
 This simple program allows you to pull and add licenses, using github api, to a writable directory
 
@@ -6,10 +8,10 @@ This simple program allows you to pull and add licenses, using github api, to a 
 
 ```bash
 # Allow you to see and select from available licenses
-outspector
+hstamp
 
 # Adds a mit license
-outspector mit
+hstamp mit
 
 ```
 

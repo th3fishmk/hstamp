@@ -130,7 +130,7 @@ fn ask_for_selection(max: usize) -> usize {
 }
 
 async fn get_licenses() -> Vec<Licenses> {
-    let project_dir = ProjectDirs::from("com", "th3fishmk", "outspector")
+    let project_dir = ProjectDirs::from("com", "th3fishmk", "hstamp")
         .expect("No valid home directory path could be retrieved from the operating system.");
     let project_dir = project_dir.cache_dir();
     let root_license_file = Path::new(project_dir).join("licenses");
@@ -165,7 +165,7 @@ async fn get_remote_licenses(save_file: &PathBuf) -> Vec<Licenses> {
 
     let data: Vec<Licenses> = client
         .get("https://api.github.com/licenses")
-        .header("User-Agent", "outspector/1.0")
+        .header("User-Agent", "hstamp/1.0")
         .header("Accept", "application/vnd.github+json")
         .header("X-GitHub-Api-Version", "2026-03-10")
         .send()
@@ -188,7 +188,7 @@ async fn get_remote_licenses(save_file: &PathBuf) -> Vec<Licenses> {
 }
 
 async fn get_license(name: &str) -> License {
-    let project_dir = ProjectDirs::from("com", "th3fishmk", "outspector")
+    let project_dir = ProjectDirs::from("com", "th3fishmk", "hstamp")
         .expect("No valid home directory path could be retrieved from the operating system.");
     let project_dir = project_dir.cache_dir();
     let target_license = Path::new(project_dir).join(name);
@@ -214,7 +214,7 @@ async fn get_remote_license(name: &str, save_file: &PathBuf) -> License {
 
     let data: License = client
         .get(url)
-        .header("User-Agent", "outspector/1.0")
+        .header("User-Agent", "hstamp/1.0")
         .header("Accept", "application/vnd.github+json")
         .header("X-GitHub-Api-Version", "2026-03-10")
         .send()
